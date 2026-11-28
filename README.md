@@ -9,6 +9,7 @@ Add `cadence` to your `Cargo.toml`:
 ```toml
 [dependencies]
 cadence = { git = "https://github.com/Curstantine/cadence.git" }
+iced = { git = "https://github.com/iced-rs/iced.git", rev = "98bd48fe011efc0ec5819fee0fa7673a7169ff11" }
 ```
 
 To enable specific optional modules or serialization support:
