@@ -46,11 +46,11 @@ pub fn list_font_families() -> Vec<String> {
     families.into_iter().collect()
 }
 
-/// Resolves the native Windows caption icon font (`Segoe Fluent Icons` on Windows 11,
+/// Resolves the native Windows icon font (`Segoe Fluent Icons` on Windows 11,
 /// falling back to `Segoe MDL2 Assets` on Windows 10), cached after the first lookup.
 /// Returns `None` on non-Windows platforms or if neither font is installed.
 #[cfg(windows)]
-pub fn windows_caption_font() -> Option<iced::Font> {
+pub fn windows_icons_font() -> Option<iced::Font> {
     use std::sync::OnceLock;
     static FONT: OnceLock<Option<iced::Font>> = OnceLock::new();
     *FONT.get_or_init(|| {

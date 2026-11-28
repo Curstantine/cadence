@@ -117,10 +117,10 @@ pub fn window_controls_row<'a, M: Clone + 'static>(
         actions.on_minimize,
     );
 
-    #[cfg(target_os = "windows")]
-    let max_override = windows::snap_layouts::maximize_button_status();
-    #[cfg(not(target_os = "windows"))]
-    let max_override = None;
+    let max_override = cfg_select! {
+        windows => windows::snap_layouts::maximize_button_status(),
+        _ => None,
+    };
 
     let max_btn = window_control_btn(
         if is_maximized {
@@ -172,19 +172,18 @@ fn window_control_btn<'a, M: Clone + 'static>(
         theme_cfg.text_muted
     };
 
-    #[cfg(windows)]
-    let content: Element<'a, M> = crate::font::windows_caption_font()
-        .map(|font| {
-            iced::widget::text(win_glyph)
-                .font(font)
-                .size(10)
-                .line_height(1.0)
-                .boxed()
-        })
-        .unwrap_or_else(|| icons::icon(svg_str, ICON_SIZE, icon_color).boxed());
-
-    #[cfg(not(windows))]
-    let content: Element<'a, M> = icons::icon(svg_str, ICON_SIZE, icon_color).boxed();
+    let content: Element<'a, M> = cfg_select! {
+        windows => crate::font::windows_icons_font()
+            .map(|font| {
+                iced::widget::text(win_glyph)
+                    .font(font)
+                    .size(10)
+                    .line_height(1.0)
+                    .boxed()
+            })
+            .unwrap_or_else(|| icons::icon(svg_str, ICON_SIZE, icon_color).boxed()),
+        _ => icons::icon(svg_str, ICON_SIZE, icon_color).boxed(),
+    };
 
     button(
         container(content)
@@ -302,6 +301,7 @@ mod tests {
         Minimize,
         Maximize,
         Close,
+        #[allow(dead_code)]
         Resize(Direction),
     }
 
