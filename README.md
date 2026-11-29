@@ -1,6 +1,6 @@
 # Cadence
 
-Opinionated reusable `iced` widgets, theming, fonts, path utilities, icons, and window decorations for Rust desktop apps — extracted from [Melody](https://github.com/Curstantine/melody) for reuse across projects like [Yoink](https://github.com/Curstantine/yoink).
+Opinionated reusable components and utilites to use across iced-based desktop GUI applications. Used in [Melody](https://github.com/Curstantine/melody) and [Yoink](https://github.com/Curstantine/yoink).
 
 ## Installation
 
