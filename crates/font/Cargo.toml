@@ -11,5 +11,8 @@ default = ["serde"]
 serde = ["dep:serde"]
 
 [dependencies]
-iced = { workspace = true, features = ["advanced"] }
+iced = { workspace = true, features = ["advanced", "thread-pool"] }
 serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+toml = { workspace = true }
