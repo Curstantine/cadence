@@ -1,26 +1,22 @@
 # Cadence
 
-Opinionated reusable `iced` widgets, theming, icons, and UI components for Rust desktop apps — used in [Melody](https://github.com/Curstantine/melody) and [Yoink](https://github.com/Curstantine/yoink).
+Opinionated reusable `iced` widgets, theming, fonts, path utilities, icons, and window decorations for Rust desktop apps — extracted from [Melody](https://github.com/Curstantine/melody) for reuse across projects like [Yoink](https://github.com/Curstantine/yoink).
 
 ## Installation
 
-Add `cadence` to your `Cargo.toml`:
+Add the workspace crates you need in your `Cargo.toml`:
 
 ```toml
 [dependencies]
-cadence = { git = "https://github.com/Curstantine/cadence.git" }
-iced = { git = "https://github.com/iced-rs/iced.git", rev = "98bd48fe011efc0ec5819fee0fa7673a7169ff11" }
-```
-
-To enable specific optional modules or serialization support:
-
-```toml
-[dependencies]
-cadence = { git = "https://github.com/Curstantine/cadence.git", features = ["toml", "settings", "titlebar"] }
+cadence-theme = { git = "https://github.com/Curstantine/cadence.git" }
+cadence-font = { git = "https://github.com/Curstantine/cadence.git" }
+cadence-path = { git = "https://github.com/Curstantine/cadence.git" }
+cadence-component = { git = "https://github.com/Curstantine/cadence.git", features = ["catalog", "player"] }
+cadence-window = { git = "https://github.com/Curstantine/cadence.git" }
 iced = { git = "https://github.com/iced-rs/iced.git", rev = "98bd48fe011efc0ec5819fee0fa7673a7169ff11" }
 ```
 
 ## License & Attribution
 
 - Licensed under the [MIT License](https://opensource.org/licenses/MIT).
-- Vector SVG icons in `src/icons.rs` are sourced from [Boxicons](https://boxicons.com/) (MIT licensed).
+- Vector SVG icons in `crates/component/src/icons.rs` are sourced from [Boxicons](https://boxicons.com/) (MIT licensed) and Fluent UI System Icons.

@@ -4,7 +4,8 @@ members = [
     "crates/component",
     "crates/font",
     "crates/path",
-    "crates/theme"
+    "crates/theme",
+    "crates/window",
 ]
 
 [workspace.package]
@@ -15,6 +16,16 @@ license = "MIT"
 repository = "https://github.com/Curstantine/cadence"
 
 [workspace.dependencies]
-iced = { git = "https://github.com/iced-rs/iced.git", rev = "98bd48fe011efc0ec5819fee0fa7673a7169ff11", default-features = false, features = ["advanced", "svg", "image", "thread-pool"] }
-serde = { version = "1.0", features = ["derive"], optional = true }
-toml = { version = "1.2", optional = true }
+cadence-component = { path = "crates/component" }
+cadence-font = { path = "crates/font", default-features = false }
+cadence-path = { path = "crates/path" }
+cadence-theme = { path = "crates/theme", default-features = false }
+cadence-window = { path = "crates/window" }
+
+directories = "6.0"
+iced = { git = "https://github.com/iced-rs/iced.git", rev = "98bd48fe011efc0ec5819fee0fa7673a7169ff11", default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+toml = "1.2"
+tracing = "0.1"
+walkdir = "2.5"
+windows-sys = "0.61"

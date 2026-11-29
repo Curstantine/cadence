@@ -1,9 +1,15 @@
 [package]
-name = "font"
+name = "cadence-font"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
 
+[features]
+default = ["serde"]
+serde = ["dep:serde"]
+
 [dependencies]
+iced = { workspace = true, features = ["advanced"] }
+serde = { workspace = true, optional = true }
