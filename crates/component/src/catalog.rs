@@ -1,5 +1,6 @@
 use std::borrow::Cow;
 
+use cadence_definitions::{SortDirection, ViewMode};
 use cadence_font::Font;
 use cadence_theme::ThemeConfig;
 use iced::border::Radius;
@@ -7,8 +8,6 @@ use iced::widget::button::{Status as ButtonStatus, Style as ButtonStyle};
 use iced::widget::text::{Ellipsis, Wrapping};
 use iced::widget::{Space, Widget, column, container, image, row};
 use iced::{Alignment, Background, Border, Color, ContentFit, Element, Length, Padding, Shadow};
-#[cfg(feature = "serde")]
-use serde::{Deserialize, Serialize};
 
 use crate::{button, chip_with_icon, hover_stack, icons, styles, text};
 
@@ -22,22 +21,6 @@ pub const CATALOG_TILE_META_HEIGHT: f32 = 64.0;
 pub const CATALOG_ROW_SPACING: f32 = 14.0;
 /// Width of the right-hand details column in list rows.
 const DETAILS_WIDTH: f32 = 100.0;
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-pub enum ViewMode {
-    #[default]
-    List,
-    Tile,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-pub enum SortDirection {
-    #[default]
-    Ascending,
-    Descending,
-}
 
 /// Computes how many tiles of `tile_width` fit inside `viewport_width` after `horizontal_padding`.
 pub fn columns_for_width(viewport_width: f32, tile_width: u32, horizontal_padding: f32) -> usize {

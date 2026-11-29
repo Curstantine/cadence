@@ -3,9 +3,11 @@ use iced::Task;
 use iced::window::Id;
 
 #[cfg(windows)]
-/// Asynchronously applies the theme colors to the native titlebar for supported platforms.
-/// On unsupported platforms this returns [`Task::none()`].
-pub fn sync_titlebar_theme(window_id: Option<Id>, theme: &ThemeConfig) -> Task<()> {
+/// Asynchronously applies the theme colors to the native titlebar for windows.
+pub fn sync_titlebar_theme<T: Send + 'static>(
+    window_id: Option<Id>,
+    theme: &ThemeConfig,
+) -> Task<T> {
     use iced::window::raw_window_handle::RawWindowHandle;
 
     let bg = theme.surface;
@@ -157,7 +159,11 @@ pub mod snap_layouts {
         }
     }
 
-    pub fn install_hook(window_id: Id, custom_titlebar: bool, titlebar_height: f32) -> Task<()> {
+    pub fn install_hook<T: Send + 'static>(
+        window_id: Id,
+        custom_titlebar: bool,
+        titlebar_height: f32,
+    ) -> Task<T> {
         sync_state(custom_titlebar, titlebar_height);
 
         iced::window::run(window_id, move |window| {

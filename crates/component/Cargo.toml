@@ -8,14 +8,15 @@ repository.workspace = true
 
 [features]
 default = ["serde", "context-menu"]
-serde = ["dep:serde", "cadence-font/serde", "cadence-theme/serde"]
+serde = ["dep:serde", "cadence-font/serde", "cadence-theme/serde", "cadence-definitions/serde"]
 context-menu = []
 catalog = []
-player = ["cadence-theme/player"]
+player = ["cadence-theme/player", "cadence-definitions/player"]
 full = ["serde", "context-menu", "catalog", "player"]
 
 [dependencies]
 cadence-font.workspace = true
 cadence-theme.workspace = true
+cadence-definitions.workspace = true
 iced = { workspace = true, features = ["advanced", "svg", "image", "thread-pool"] }
 serde = { workspace = true, optional = true }

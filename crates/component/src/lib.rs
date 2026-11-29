@@ -42,8 +42,8 @@ pub use crate::{
 #[cfg(feature = "catalog")]
 pub use crate::catalog::{
     CATALOG_LIST_ART_SIZE, CATALOG_LIST_ROW_HEIGHT, CATALOG_ROW_SPACING, CATALOG_TILE_META_HEIGHT,
-    CatalogRow, CatalogTile, SortDirection, ViewMode, catalog_cover_art, columns_for_width,
-    sort_chip_list, view_mode_toggle,
+    CatalogRow, CatalogTile, catalog_cover_art, columns_for_width, sort_chip_list,
+    view_mode_toggle,
 };
 
 #[cfg(feature = "context-menu")]
@@ -51,7 +51,7 @@ pub use crate::context_menu::{MenuEntry, render_context_menu, truncate_label};
 
 #[cfg(feature = "player")]
 pub use crate::player::{
-    DurationStr, PlayerBar, PlayerBarActions, PlayerPlaybackState, PlayerTrackInfo, RepeatMode,
+    DurationStr, PlayerBar, PlayerBarActions, PlayerPlaybackState, PlayerTrackInfo,
     TRACK_ROW_HEIGHT, TrackRow, format_duration,
 };
 

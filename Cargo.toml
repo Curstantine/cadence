@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "crates/component",
+    "crates/definitions",
     "crates/font",
     "crates/path",
     "crates/theme",
@@ -17,6 +18,7 @@ repository = "https://github.com/Curstantine/cadence"
 
 [workspace.dependencies]
 cadence-component = { path = "crates/component" }
+cadence-definitions = { path = "crates/definitions" }
 cadence-font = { path = "crates/font", default-features = false }
 cadence-path = { path = "crates/path" }
 cadence-theme = { path = "crates/theme", default-features = false }
