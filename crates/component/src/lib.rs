@@ -2,9 +2,9 @@ use std::borrow::Cow;
 
 use cadence_theme::ThemeConfig;
 use iced::{
-    border::Radius,
-    widget::{column, container, image, rule, Widget},
     Alignment, Border, Color, ContentFit, Element, Length,
+    border::Radius,
+    widget::{Widget, column, container, image, rule},
 };
 
 pub mod button;
@@ -26,33 +26,33 @@ pub mod styles;
 pub mod util;
 
 pub use crate::{
-    button::{button, Button},
-    hover_stack::{hover_stack, HoverStack},
+    button::{Button, button},
+    hover_stack::{HoverStack, hover_stack},
     marquee::Marquee,
     modal::modal,
-    offset::{offset_y, VerticalOffset},
+    offset::{VerticalOffset, offset_y},
     settings::{
         metric_box, settings_card, settings_danger_row, settings_header, settings_row, tokens,
     },
     spinner::Spinner,
-    status_bar::{activity_indicator, StatusBar, STATUS_BAR_CONTENT_HEIGHT, STATUS_BAR_HEIGHT},
-    util::{cmp_case_insensitive_fast, collapsible_size, ScrollOffset},
+    status_bar::{STATUS_BAR_CONTENT_HEIGHT, STATUS_BAR_HEIGHT, StatusBar, activity_indicator},
+    util::{ScrollOffset, cmp_case_insensitive_fast, collapsible_size},
 };
 
 #[cfg(feature = "catalog")]
 pub use crate::catalog::{
-    catalog_cover_art, columns_for_width, sort_chip_list, view_mode_toggle, CatalogRow,
-    CatalogTile, SortDirection, ViewMode, CATALOG_LIST_ART_SIZE, CATALOG_LIST_ROW_HEIGHT,
-    CATALOG_ROW_SPACING, CATALOG_TILE_META_HEIGHT,
+    CATALOG_LIST_ART_SIZE, CATALOG_LIST_ROW_HEIGHT, CATALOG_ROW_SPACING, CATALOG_TILE_META_HEIGHT,
+    CatalogRow, CatalogTile, SortDirection, ViewMode, catalog_cover_art, columns_for_width,
+    sort_chip_list, view_mode_toggle,
 };
 
 #[cfg(feature = "context-menu")]
-pub use crate::context_menu::{render_context_menu, truncate_label, MenuEntry};
+pub use crate::context_menu::{MenuEntry, render_context_menu, truncate_label};
 
 #[cfg(feature = "player")]
 pub use crate::player::{
-    format_duration, DurationStr, PlayerBar, PlayerBarActions, PlayerPlaybackState,
-    PlayerTrackInfo, RepeatMode, TrackRow, TRACK_ROW_HEIGHT,
+    DurationStr, PlayerBar, PlayerBarActions, PlayerPlaybackState, PlayerTrackInfo, RepeatMode,
+    TRACK_ROW_HEIGHT, TrackRow, format_duration,
 };
 
 pub use cadence_font::Font;
@@ -98,15 +98,11 @@ pub fn chip<'a, M: Clone + 'static>(
     on_press: M,
 ) -> Element<'a, M> {
     let font = font.into();
-    button(
-        text(font, label)
-            .size(font.px(11.0))
-            .color(if is_active {
-                theme_cfg.primary
-            } else {
-                theme_cfg.text_muted
-            }),
-    )
+    button(text(font, label).size(font.px(11.0)).color(if is_active {
+        theme_cfg.primary
+    } else {
+        theme_cfg.text_muted
+    }))
     .padding([3, 6])
     .style(styles::ghost_button(theme_cfg, is_active))
     .on_press(on_press)
@@ -242,7 +238,8 @@ mod tests {
     fn test_core_components_render() {
         let theme_cfg = ThemeConfig::default();
         let _chip: Element<'_, ()> = chip(&theme_cfg, Font::DEFAULT, "Chip", true, ());
-        let _empty: Element<'_, ()> = empty_state(&theme_cfg, Font::DEFAULT, "Empty", "Nothing here");
+        let _empty: Element<'_, ()> =
+            empty_state(&theme_cfg, Font::DEFAULT, "Empty", "Nothing here");
         let _art: Element<'_, ()> = cover_art(
             &theme_cfg,
             None,

@@ -4,11 +4,11 @@ pub mod titlebar;
 
 pub use crate::{
     decorations::{snap_layouts, sync_titlebar_theme},
-    settings::{build_window_settings, WindowSettingsOptions},
+    settings::{WindowSettingsOptions, build_window_settings},
     titlebar::{
-        resize_handles_overlay, unmaximized_window_frame, window_controls_row, Titlebar,
-        TitlebarMessages, TitlebarPressOutcome, TitlebarPressTracker, WindowControlMessages,
-        RESIZE_CORNER_PX, RESIZE_EDGE_PX, STANDALONE_TITLEBAR_HEIGHT,
+        RESIZE_CORNER_PX, RESIZE_EDGE_PX, STANDALONE_TITLEBAR_HEIGHT, Titlebar, TitlebarMessages,
+        TitlebarPressOutcome, TitlebarPressTracker, WindowControlMessages, resize_handles_overlay,
+        unmaximized_window_frame, window_controls_row,
     },
 };
 
@@ -66,7 +66,10 @@ mod tests {
     fn test_titlebar_press_tracker() {
         let mut tracker = TitlebarPressTracker::new();
         assert_eq!(tracker.record_press(), TitlebarPressOutcome::DragStarted);
-        assert_eq!(tracker.record_press(), TitlebarPressOutcome::ToggleMaximized);
+        assert_eq!(
+            tracker.record_press(),
+            TitlebarPressOutcome::ToggleMaximized
+        );
         assert_eq!(tracker.record_press(), TitlebarPressOutcome::DragStarted);
     }
 }

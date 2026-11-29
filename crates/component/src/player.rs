@@ -4,12 +4,12 @@ use std::ops::Deref;
 use cadence_font::Font;
 use cadence_theme::ThemeConfig;
 use iced::widget::text::{Ellipsis, Wrapping};
-use iced::widget::{column, container, image, mouse_area, row, slider, stack, Space, Widget};
+use iced::widget::{Space, Widget, column, container, image, mouse_area, row, slider, stack};
 use iced::{Alignment, Element, Length};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 
-use crate::{button, icons, offset_y, styles, text, Marquee};
+use crate::{Marquee, button, icons, offset_y, styles, text};
 
 /// Height of a track row in playlist and queue lists.
 pub const TRACK_ROW_HEIGHT: f32 = 26.0;

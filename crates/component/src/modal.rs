@@ -1,5 +1,5 @@
 use cadence_theme::ThemeConfig;
-use iced::widget::{container, mouse_area, stack, Widget};
+use iced::widget::{Widget, container, mouse_area, stack};
 use iced::{Background, Color, Element, Length};
 
 use crate::styles;

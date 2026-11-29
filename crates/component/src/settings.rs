@@ -3,8 +3,8 @@ use std::borrow::Cow;
 use cadence_font::Font;
 use cadence_theme::ThemeConfig;
 use iced::{
-    widget::{column, container, row, Space, Widget},
     Alignment, Border, Color, Element, Length, Padding,
+    widget::{Space, Widget, column, container, row},
 };
 
 /// Shared layout spacing and sizing tokens used across settings and form views.
@@ -54,7 +54,11 @@ pub fn settings_header<'a, M: 'a>(
     description: Option<impl Into<Cow<'a, str>>>,
 ) -> Element<'a, M> {
     let font = font.into();
-    let mut header = column![text_widget(font, title).size(font.px(20.0)).color(theme_cfg.text)];
+    let mut header = column![
+        text_widget(font, title)
+            .size(font.px(20.0))
+            .color(theme_cfg.text)
+    ];
 
     if let Some(desc) = description {
         header = header.push(
@@ -98,7 +102,9 @@ pub fn metric_box<'a, M: 'a>(
     let font = font.into();
     container(
         column![
-            text_widget(font, value).size(font.px(16.0)).color(theme_cfg.text),
+            text_widget(font, value)
+                .size(font.px(16.0))
+                .color(theme_cfg.text),
             text_widget(font, label)
                 .size(font.px(11.0))
                 .color(theme_cfg.text_muted),
@@ -129,7 +135,9 @@ fn settings_row_with_color<'a, M: 'a>(
 ) -> Element<'a, M> {
     row![
         column![
-            text_widget(font, title).size(font.px(12.0)).color(title_color),
+            text_widget(font, title)
+                .size(font.px(12.0))
+                .color(title_color),
             text_widget(font, subtitle)
                 .size(font.px(11.0))
                 .color(theme_cfg.text_muted),

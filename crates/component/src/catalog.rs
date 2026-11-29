@@ -5,7 +5,7 @@ use cadence_theme::ThemeConfig;
 use iced::border::Radius;
 use iced::widget::button::{Status as ButtonStatus, Style as ButtonStyle};
 use iced::widget::text::{Ellipsis, Wrapping};
-use iced::widget::{column, container, image, row, Space, Widget};
+use iced::widget::{Space, Widget, column, container, image, row};
 use iced::{Alignment, Background, Border, Color, ContentFit, Element, Length, Padding, Shadow};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
@@ -201,9 +201,11 @@ impl<'a, M: Clone + 'static> CatalogRow<'a, M> {
             height,
         } = self;
 
-        let mut subtitle = row![text(font, subtitle_left)
-            .size(font.px(11.0))
-            .color(theme_cfg.text_muted)];
+        let mut subtitle = row![
+            text(font, subtitle_left)
+                .size(font.px(11.0))
+                .color(theme_cfg.text_muted)
+        ];
         if !subtitle_right.is_empty() {
             subtitle = subtitle
                 .push(
@@ -349,12 +351,14 @@ impl<'a, M: Clone + 'static> CatalogTile<'a, M> {
                 ]
                 .align_y(Alignment::Center),
                 if bottom_right.is_empty() {
-                    row![text(font, bottom_left)
-                        .size(font.px(10.0))
-                        .color(theme_cfg.text_muted)
-                        .width(Length::Fill)
-                        .wrapping(Wrapping::None)
-                        .ellipsis(Ellipsis::End),]
+                    row![
+                        text(font, bottom_left)
+                            .size(font.px(10.0))
+                            .color(theme_cfg.text_muted)
+                            .width(Length::Fill)
+                            .wrapping(Wrapping::None)
+                            .ellipsis(Ellipsis::End),
+                    ]
                     .align_y(Alignment::Center)
                 } else {
                     row![

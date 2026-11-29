@@ -2,7 +2,7 @@ use std::borrow::Cow;
 
 use cadence_font::Font;
 use cadence_theme::ThemeConfig;
-use iced::widget::{column, container, mouse_area, row, Space, Widget};
+use iced::widget::{Space, Widget, column, container, mouse_area, row};
 use iced::{Alignment, Color, Element, Length, Point, Size};
 
 use crate::{button, icons, styles, text};
@@ -89,11 +89,7 @@ pub fn truncate_label(s: &str, max_len: usize) -> String {
     }
 }
 
-fn menu_header<'a, M: 'a>(
-    theme_cfg: &'a ThemeConfig,
-    font: Font,
-    label: &str,
-) -> Element<'a, M> {
+fn menu_header<'a, M: 'a>(theme_cfg: &'a ThemeConfig, font: Font, label: &str) -> Element<'a, M> {
     container(
         text(font, truncate_label(label, 26))
             .size(font.px(11.0))
@@ -180,13 +176,7 @@ fn build_menu_column<'a, M: Clone + 'static>(
                 is_danger,
             } => {
                 items = items.push(menu_item(
-                    theme_cfg,
-                    font,
-                    icon,
-                    label,
-                    on_press,
-                    is_danger,
-                    false,
+                    theme_cfg, font, icon, label, on_press, is_danger, false,
                 ));
             }
             MenuEntry::Submenu {
@@ -197,13 +187,7 @@ fn build_menu_column<'a, M: Clone + 'static>(
                 entries,
             } => {
                 items = items.push(menu_item(
-                    theme_cfg,
-                    font,
-                    icon,
-                    label,
-                    on_toggle,
-                    false,
-                    true,
+                    theme_cfg, font, icon, label, on_toggle, false, true,
                 ));
                 if is_open && open_submenu.is_none() {
                     open_submenu = Some(entries);

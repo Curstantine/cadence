@@ -1,4 +1,4 @@
-use iced::{theme::palette::Seed, Color, Theme};
+use iced::{Color, Theme, theme::palette::Seed};
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};

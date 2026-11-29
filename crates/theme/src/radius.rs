@@ -2,9 +2,9 @@ use iced::border::Radius;
 
 #[cfg(feature = "serde")]
 use serde::{
+    Deserialize, Deserializer, Serialize, Serializer,
     de::{self, MapAccess, Visitor},
     ser::SerializeStruct,
-    Deserialize, Deserializer, Serialize, Serializer,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq)]

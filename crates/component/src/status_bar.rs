@@ -2,10 +2,10 @@ use std::borrow::Cow;
 
 use cadence_font::Font;
 use cadence_theme::ThemeConfig;
-use iced::widget::{column, container, row, Space, Widget};
+use iced::widget::{Space, Widget, column, container, row};
 use iced::{Alignment, Element, Length};
 
-use crate::{border_vert, icons, styles, text, Spinner};
+use crate::{Spinner, border_vert, icons, styles, text};
 
 /// Height of the status bar inner content row in logical pixels.
 pub const STATUS_BAR_CONTENT_HEIGHT: f32 = 24.0;

@@ -1,5 +1,5 @@
-use iced::window::{self, Icon, Position};
 use iced::Size;
+use iced::window::{self, Icon, Position};
 
 /// Cross-platform configuration for constructing [`iced::window::Settings`].
 #[derive(Debug, Clone)]

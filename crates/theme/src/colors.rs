@@ -11,7 +11,7 @@ pub const fn rgb_hex(hex: u32) -> Color {
 #[cfg(feature = "serde")]
 pub mod hex_color {
     use super::*;
-    use serde::{de::Error as _, Deserialize, Deserializer, Serializer};
+    use serde::{Deserialize, Deserializer, Serializer, de::Error as _};
 
     pub fn deserialize<'de, D>(deserializer: D) -> Result<Color, D::Error>
     where
@@ -39,7 +39,7 @@ pub mod hex_color {
 #[cfg(feature = "serde")]
 pub mod opt_hex_color {
     use super::*;
-    use serde::{de::Error as _, Deserialize, Deserializer, Serializer};
+    use serde::{Deserialize, Deserializer, Serializer, de::Error as _};
 
     pub fn deserialize<'de, D>(deserializer: D) -> Result<Option<Color>, D::Error>
     where
