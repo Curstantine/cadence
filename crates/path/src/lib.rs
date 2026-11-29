@@ -52,11 +52,50 @@ impl AppIdentity {
 /// Resolved and prepared filesystem directories for an application.
 #[derive(Debug, Clone)]
 pub struct AppPaths {
-    app_name: String,
-    config_dir: PathBuf,
-    data_dir: PathBuf,
-    state_dir: PathBuf,
-    cache_dir: PathBuf,
+    pub app_name: String,
+    /// The config directory for the application.
+    ///
+    /// | Platform | Value                                                       | Example                                                |
+    /// | -------- | ----------------------------------------------------------- | ------------------------------------------------------ |
+    /// | Linux    | `$XDG_CONFIG_HOME`/`app_name` or `$HOME`/.config/`app_name` | /home/curstantine/.config/cadence                      |
+    /// | macOS    | `$HOME`/Library/Application Support/`app_name`              | /Users/Curstantine/Library/Application Support/cadence |
+    /// | Windows  | `{FOLDERID_RoamingAppData}`\\`app_name`\\config             | C:\\Users\\Curstantine\\AppData\\Roaming\\cadence      |
+    pub config_dir: PathBuf,
+    /// The config file path of the application.
+    ///
+    /// `config_dir`/config.toml
+    pub config_file: PathBuf,
+
+    /// The data directory for the application.
+    ///
+    /// | Platform | Value                                                          | Example                                                |
+    /// | -------- | -------------------------------------------------------------- | ------------------------------------------------------ |
+    /// | Linux    | `$XDG_DATA_HOME`/`app_name` or `$HOME`/.local/share/`app_name` | /home/curstantine/.local/share/cadence                 |
+    /// | macOS    | `$HOME`/Library/Application Support/`app_name`                 | /Users/Curstantine/Library/Application Support/cadence |
+    /// | Windows  | `{FOLDERID_RoamingAppData}`\\`app_name`\\config                | C:\\Users\\Curstantine\\AppData\\Roaming\\cadence      |
+    pub data_dir: PathBuf,
+
+    /// The state directory for the application.
+    ///
+    /// | Platform | Value                                                           | Example                                                |
+    /// | -------- | --------------------------------------------------------------- | ------------------------------------------------------ |
+    /// | Linux    | `$XDG_STATE_HOME`/`app_name` or `$HOME`/.local/state/`app_name` | /home/curstantine/.local/state/cadence                 |
+    /// | macOS    | `$HOME`/Library/Application Support/`app_name`                  | /Users/Curstantine/Library/Application Support/cadence |
+    /// | Windows  | `{FOLDERID_RoamingAppData}`\\`app_name`\\config                 | C:\\Users\\Curstantine\\AppData\\Roaming\\cadence      |
+    pub state_dir: PathBuf,
+    /// The state file path of the application.
+    ///
+    /// `state_dir`/state.toml
+    pub state_file: PathBuf,
+
+    /// The cache directory for the application.
+    ///
+    /// | Platform | Value                                                     | Example                                           |
+    /// | -------- | --------------------------------------------------------- | ------------------------------------------------- |
+    /// | Linux    | `$XDG_CACHE_HOME`/`app_name` or `$HOME`/.cache/`app_name` | /home/curstantine/.cache/cadence                  |
+    /// | macOS    | `$HOME`/Library/Caches/`app_name`                         | /Users/Curstantine/Library/Caches/cadence         |
+    /// | Windows  | `{FOLDERID_RoamingAppData}`\\`app_name`\\config           | C:\\Users\\Curstantine\\AppData\\Roaming\\cadence |
+    pub cache_dir: PathBuf,
 }
 
 impl AppPaths {
@@ -71,7 +110,7 @@ impl AppPaths {
             let state = p
                 .state_dir()
                 .map(|s| s.to_path_buf())
-                .unwrap_or_else(|| p.data_dir().to_path_buf());
+                .unwrap_or_else(|| data.clone());
             let cache = p.cache_dir().to_path_buf();
             (cfg, data, state, cache)
         } else {
@@ -90,46 +129,13 @@ impl AppPaths {
 
         Self {
             app_name,
+            config_file: config_dir.join("config.toml"),
             config_dir,
             data_dir,
+            state_file: state_dir.join("state.toml"),
             state_dir,
             cache_dir,
         }
-    }
-
-    /// Effective application name (including any debug suffix).
-    pub fn app_name(&self) -> &str {
-        &self.app_name
-    }
-
-    /// Base directory for user configuration (`config.toml`, etc.).
-    pub fn config_dir(&self) -> &Path {
-        &self.config_dir
-    }
-
-    /// Base directory for persistent user/application data.
-    pub fn data_dir(&self) -> &Path {
-        &self.data_dir
-    }
-
-    /// Base directory for ephemeral session/runtime state.
-    pub fn state_dir(&self) -> &Path {
-        &self.state_dir
-    }
-
-    /// Base directory for regenerable caches.
-    pub fn cache_dir(&self) -> &Path {
-        &self.cache_dir
-    }
-
-    /// Default path to `config.toml` inside [`Self::config_dir`].
-    pub fn config_file(&self) -> PathBuf {
-        self.config_dir.join("config.toml")
-    }
-
-    /// Default path to `state.toml` inside [`Self::state_dir`].
-    pub fn state_file(&self) -> PathBuf {
-        self.state_dir.join("state.toml")
     }
 
     /// Resolves and ensures a subdirectory under a chosen base directory exists.
