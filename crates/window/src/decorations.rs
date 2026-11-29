@@ -2,9 +2,9 @@ use cadence_theme::ThemeConfig;
 use iced::Task;
 use iced::window::Id;
 
+#[cfg(windows)]
 /// Asynchronously applies the theme colors to the native titlebar for supported platforms.
 /// On unsupported platforms this returns [`Task::none()`].
-#[cfg(target_os = "windows")]
 pub fn sync_titlebar_theme(window_id: Option<Id>, theme: &ThemeConfig) -> Task<()> {
     use iced::window::raw_window_handle::RawWindowHandle;
 
@@ -33,12 +33,7 @@ pub fn sync_titlebar_theme(window_id: Option<Id>, theme: &ThemeConfig) -> Task<(
     }
 }
 
-#[cfg(not(target_os = "windows"))]
-pub fn sync_titlebar_theme(_window_id: Option<Id>, _theme: &ThemeConfig) -> Task<()> {
-    Task::none()
-}
-
-#[cfg(target_os = "windows")]
+#[cfg(windows)]
 fn color_to_colorref(c: iced::Color) -> u32 {
     let r = (c.r.clamp(0.0, 1.0) * 255.0).round() as u32;
     let g = (c.g.clamp(0.0, 1.0) * 255.0).round() as u32;
@@ -46,7 +41,7 @@ fn color_to_colorref(c: iced::Color) -> u32 {
     (b << 16) | (g << 8) | r
 }
 
-#[cfg(target_os = "windows")]
+#[cfg(windows)]
 fn apply_windows_titlebar_theme(
     hwnd: windows_sys::Win32::Foundation::HWND,
     bg: iced::Color,
@@ -100,7 +95,7 @@ fn apply_windows_titlebar_theme(
 ///
 /// Subclasses the `HWND` so Windows receives `HTMAXBUTTON` on the Maximize/Restore
 /// button rect and handles non-client hover/press events cleanly.
-#[cfg(target_os = "windows")]
+#[cfg(windows)]
 pub mod snap_layouts {
     use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU32, Ordering};
 
@@ -360,22 +355,5 @@ pub mod snap_layouts {
         }
 
         unsafe { DefSubclassProc(hwnd, msg, w_param, l_param) }
-    }
-}
-
-#[cfg(not(target_os = "windows"))]
-pub mod snap_layouts {
-    use iced::Task;
-    use iced::widget::button;
-    use iced::window::Id;
-
-    pub fn sync_state(_custom_titlebar: bool, _titlebar_height: f32) {}
-
-    pub fn maximize_button_status() -> Option<button::Status> {
-        None
-    }
-
-    pub fn install_hook(_window_id: Id, _custom_titlebar: bool, _titlebar_height: f32) -> Task<()> {
-        Task::none()
     }
 }

@@ -151,45 +151,31 @@ pub fn bundled_resource_dir(app_name: &str, subdir: &str) -> Option<PathBuf> {
     if let Ok(exe_path) = std::env::current_exe()
         && let Some(exe_dir) = exe_path.parent()
     {
-        #[cfg(windows)]
-        {
-            let candidate = exe_dir.join(subdir);
-            if candidate.is_dir() {
-                return Some(candidate);
-            }
-        }
-
-        #[cfg(target_os = "macos")]
-        {
-            let candidate = exe_dir.join("../Resources").join(subdir);
-            if candidate.is_dir() {
-                return Some(candidate);
-            }
-        }
-
-        #[cfg(not(any(windows, target_os = "macos")))]
-        {
-            let candidate = exe_dir.join("../share").join(app_name).join(subdir);
-            if candidate.is_dir() {
-                return Some(candidate);
-            }
+        let candidate = cfg_select! {
+            windows => exe_dir.join(subdir),
+            target_os = "macos" => exe_dir.join("../Resources").join(subdir),
+            _ => exe_dir.join("../share").join(app_name).join(subdir),
+        };
+        if candidate.is_dir() {
+            return Some(candidate);
         }
     }
 
-    #[cfg(not(any(windows, target_os = "macos")))]
-    {
-        let xdg_dirs = std::env::var("XDG_DATA_DIRS")
-            .unwrap_or_else(|_| "/usr/local/share:/usr/share".to_string());
-        for dir in xdg_dirs.split(':') {
-            let path = Path::new(dir).join(app_name).join(subdir);
-            if path.is_dir() {
-                return Some(path);
+    cfg_select! {
+        all(unix, not(target_os = "macos")) => {
+            let xdg_dirs = std::env::var("XDG_DATA_DIRS")
+                .unwrap_or_else(|_| "/usr/local/share:/usr/share".to_string());
+            for dir in xdg_dirs.split(':') {
+                let path = Path::new(dir).join(app_name).join(subdir);
+                if path.is_dir() {
+                    return Some(path);
+                }
             }
         }
+        _ => {
+            let _ = app_name;
+        }
     }
-
-    #[cfg(not(not(any(windows, target_os = "macos"))))]
-    let _ = app_name;
 
     #[cfg(debug_assertions)]
     {
@@ -240,7 +226,7 @@ pub fn elapsed_since_app_start() -> Duration {
         .unwrap_or_default()
 }
 
-#[cfg(any(target_os = "windows", test))]
+#[cfg(any(windows, test))]
 fn windows_explorer_select_arg(path: &Path) -> String {
     let raw = path.to_string_lossy().replace('/', "\\");
     let stripped = raw.strip_prefix(r"\\?\").unwrap_or(&raw);
@@ -271,50 +257,48 @@ pub fn reveal_in_file_manager(path: &Path) -> std::io::Result<()> {
         return Ok(());
     }
 
-    #[cfg(target_os = "windows")]
-    {
-        use std::os::windows::process::CommandExt;
-        let arg = windows_explorer_select_arg(path);
-        std::process::Command::new("explorer")
-            .raw_arg(arg)
-            .spawn()?;
-        Ok(())
-    }
+    cfg_select! {
+        windows => {
+            use std::os::windows::process::CommandExt;
+            let arg = windows_explorer_select_arg(path);
+            std::process::Command::new("explorer")
+                .raw_arg(arg)
+                .spawn()?;
+            Ok(())
+        }
+        target_os = "macos" => {
+            std::process::Command::new("open")
+                .arg("-R")
+                .arg(path)
+                .spawn()?;
+            Ok(())
+        }
+        unix => {
+            let owned = path.to_path_buf();
+            std::thread::spawn(move || {
+                let abs_path = std::fs::canonicalize(&owned).unwrap_or(owned);
+                let file_url = path_to_file_url(&abs_path);
+                let status = std::process::Command::new("dbus-send")
+                    .args([
+                        "--session",
+                        "--dest=org.freedesktop.FileManager1",
+                        "--type=method_call",
+                        "/org/freedesktop/FileManager1",
+                        "org.freedesktop.FileManager1.ShowItems",
+                        &format!("array:string:{file_url}"),
+                        "string:",
+                    ])
+                    .status();
+                if matches!(status, Ok(s) if s.success()) {
+                    return;
+                }
 
-    #[cfg(target_os = "macos")]
-    {
-        std::process::Command::new("open")
-            .arg("-R")
-            .arg(path)
-            .spawn()?;
-        Ok(())
-    }
-
-    #[cfg(all(unix, not(target_os = "macos")))]
-    {
-        let owned = path.to_path_buf();
-        std::thread::spawn(move || {
-            let abs_path = std::fs::canonicalize(&owned).unwrap_or(owned);
-            let file_url = path_to_file_url(&abs_path);
-            let status = std::process::Command::new("dbus-send")
-                .args([
-                    "--session",
-                    "--dest=org.freedesktop.FileManager1",
-                    "--type=method_call",
-                    "/org/freedesktop/FileManager1",
-                    "org.freedesktop.FileManager1.ShowItems",
-                    &format!("array:string:{file_url}"),
-                    "string:",
-                ])
-                .status();
-            if matches!(status, Ok(s) if s.success()) {
-                return;
-            }
-
-            let target = abs_path.parent().unwrap_or(&abs_path);
-            let _ = std::process::Command::new("xdg-open").arg(target).spawn();
-        });
-        Ok(())
+                let target = abs_path.parent().unwrap_or(&abs_path);
+                let _ = std::process::Command::new("xdg-open").arg(target).spawn();
+            });
+            Ok(())
+        }
+        _ => Ok(()),
     }
 }
 
@@ -324,32 +308,30 @@ pub fn open_directory(dir: &Path) -> std::io::Result<()> {
         return Ok(());
     }
 
-    #[cfg(target_os = "windows")]
-    {
-        let raw = dir.to_string_lossy().replace('/', "\\");
-        let stripped = raw.strip_prefix(r"\\?\").unwrap_or(&raw).to_string();
-        std::process::Command::new("explorer")
-            .arg(stripped)
-            .spawn()?;
-        Ok(())
-    }
-
-    #[cfg(target_os = "macos")]
-    {
-        std::process::Command::new("open").arg(dir).spawn()?;
-        Ok(())
-    }
-
-    #[cfg(all(unix, not(target_os = "macos")))]
-    {
-        let owned = dir.to_path_buf();
-        std::thread::spawn(move || {
-            let abs_path = std::fs::canonicalize(&owned).unwrap_or(owned);
-            let _ = std::process::Command::new("xdg-open")
-                .arg(&abs_path)
-                .spawn();
-        });
-        Ok(())
+    cfg_select! {
+        windows => {
+            let raw = dir.to_string_lossy().replace('/', "\\");
+            let stripped = raw.strip_prefix(r"\\?\").unwrap_or(&raw).to_string();
+            std::process::Command::new("explorer")
+                .arg(stripped)
+                .spawn()?;
+            Ok(())
+        }
+        target_os = "macos" => {
+            std::process::Command::new("open").arg(dir).spawn()?;
+            Ok(())
+        }
+        unix => {
+            let owned = dir.to_path_buf();
+            std::thread::spawn(move || {
+                let abs_path = std::fs::canonicalize(&owned).unwrap_or(owned);
+                let _ = std::process::Command::new("xdg-open")
+                    .arg(&abs_path)
+                    .spawn();
+            });
+            Ok(())
+        }
+        _ => Ok(()),
     }
 }
 

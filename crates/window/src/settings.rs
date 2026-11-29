@@ -28,7 +28,7 @@ impl Default for WindowSettingsOptions {
 /// Builds platform-tuned [`iced::window::Settings`] with rounded corners / shadow on
 /// Windows, `application_id` on Linux, and transparent titlebar on macOS.
 pub fn build_window_settings(opts: WindowSettingsOptions) -> window::Settings {
-    let mut window_settings = window::Settings {
+    let window_settings = window::Settings {
         icon: opts.icon,
         size: opts.size,
         min_size: opts.min_size,
@@ -38,30 +38,34 @@ pub fn build_window_settings(opts: WindowSettingsOptions) -> window::Settings {
         ..Default::default()
     };
 
-    #[cfg(target_os = "windows")]
-    {
-        use iced::window::settings::platform::CornerPreference;
-        window_settings.platform_specific.undecorated_shadow = true;
-        window_settings.platform_specific.corner_preference = CornerPreference::Round;
-    }
-
-    #[cfg(target_os = "linux")]
-    {
-        if let Some(app_id) = opts.application_id {
-            window_settings.platform_specific.application_id = app_id;
+    cfg_select! {
+        windows => {
+            use iced::window::settings::platform::CornerPreference;
+            let mut window_settings = window_settings;
+            window_settings.platform_specific.undecorated_shadow = true;
+            window_settings.platform_specific.corner_preference = CornerPreference::Round;
+            let _ = opts.application_id;
+            window_settings
+        }
+        target_os = "linux" => {
+            let mut window_settings = window_settings;
+            if let Some(app_id) = opts.application_id {
+                window_settings.platform_specific.application_id = app_id;
+            }
+            window_settings
+        }
+        target_os = "macos" => {
+            let mut window_settings = window_settings;
+            if !opts.custom_titlebar {
+                window_settings.platform_specific.titlebar_transparent = true;
+                window_settings.platform_specific.fullsize_content_view = true;
+            }
+            let _ = opts.application_id;
+            window_settings
+        }
+        _ => {
+            let _ = opts.application_id;
+            window_settings
         }
     }
-
-    #[cfg(target_os = "macos")]
-    {
-        if !opts.custom_titlebar {
-            window_settings.platform_specific.titlebar_transparent = true;
-            window_settings.platform_specific.fullsize_content_view = true;
-        }
-    }
-
-    #[cfg(not(target_os = "linux"))]
-    let _ = opts.application_id;
-
-    window_settings
 }

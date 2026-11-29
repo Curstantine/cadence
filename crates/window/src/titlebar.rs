@@ -330,26 +330,41 @@ fn resize_handle<'a, M: Clone + 'static>(
         .boxed()
 }
 
-/// On Windows, `winit`'s `undecorated_shadow` shifts the unmaximized client rect down
-/// by 1 px in `WM_NCCALCSIZE`, clipping the bottom 1 px of the window. Wrapping the
-/// root view in this helper reserves 1 px at the bottom when unmaximized on Windows.
-pub fn unmaximized_window_frame<'a, M: 'a>(
-    custom_titlebar: bool,
-    is_maximized: bool,
-    content: Element<'a, M>,
-) -> Element<'a, M> {
-    if cfg!(target_os = "windows") && custom_titlebar && !is_maximized {
-        container(content)
-            .padding(Padding {
-                top: 0.0,
-                right: 0.0,
-                bottom: 1.0,
-                left: 0.0,
-            })
-            .width(Length::Fill)
-            .height(Length::Fill)
-            .boxed()
-    } else {
-        content
+cfg_select! {
+    windows => {
+        /// `winit`'s `undecorated_shadow` shifts the unmaximized client rect down
+        /// by 1 px in `WM_NCCALCSIZE`, clipping the bottom 1 px of the window. Wrapping the
+        /// root view in this helper reserves 1 px at the bottom when unmaximized on Windows.
+        pub fn unmaximized_window_frame<'a, M: 'a>(
+            custom_titlebar: bool,
+            is_maximized: bool,
+            content: Element<'a, M>,
+        ) -> Element<'a, M> {
+            if custom_titlebar && !is_maximized {
+                container(content)
+                    .padding(Padding {
+                        top: 0.0,
+                        right: 0.0,
+                        bottom: 1.0,
+                        left: 0.0,
+                    })
+                    .width(Length::Fill)
+                    .height(Length::Fill)
+                    .boxed()
+            } else {
+                content
+            }
+        }
+    }
+    _ => {
+        #[inline(always)]
+        /// No-op on non-Windows platforms.
+        pub fn unmaximized_window_frame<'a, M: 'a>(
+            _custom_titlebar: bool,
+            _is_maximized: bool,
+            content: Element<'a, M>,
+        ) -> Element<'a, M> {
+            content
+        }
     }
 }
