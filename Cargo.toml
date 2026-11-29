@@ -1,35 +1,20 @@
-[package]
-name = "cadence"
+[workspace]
+resolver = "2"
+members = [
+    "crates/component",
+    "crates/font",
+    "crates/path",
+    "crates/theme"
+]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
 authors = ["Curstantine <Curstantine@proton.me>"]
 license = "MIT"
-description = "Reusable iced UI components, widgets, theming, and icons"
+repository = "https://github.com/Curstantine/cadence"
 
-[dependencies]
+[workspace.dependencies]
 iced = { git = "https://github.com/iced-rs/iced.git", rev = "98bd48fe011efc0ec5819fee0fa7673a7169ff11", default-features = false, features = ["advanced", "svg", "image", "thread-pool"] }
 serde = { version = "1.0", features = ["derive"], optional = true }
 toml = { version = "1.2", optional = true }
-
-[target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", optional = true, features = [
-    "Win32_Graphics_Dwm",
-    "Win32_Graphics_Gdi",
-    "Win32_Foundation",
-    "Win32_UI_Controls",
-    "Win32_UI_HiDpi",
-    "Win32_UI_Input_KeyboardAndMouse",
-    "Win32_UI_Shell",
-    "Win32_UI_WindowsAndMessaging",
-] }
-
-[features]
-default = []
-serde = ["dep:serde"]
-toml = ["serde", "dep:toml"]
-settings = []
-catalog = []
-context-menu = []
-titlebar = ["dep:windows-sys"]
-player = []
-full = ["serde", "toml", "settings", "catalog", "context-menu", "titlebar", "player"]
