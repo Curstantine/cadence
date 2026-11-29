@@ -3,7 +3,6 @@ pub mod settings;
 pub mod titlebar;
 
 pub use crate::{
-    decorations::{snap_layouts, sync_titlebar_theme},
     settings::{WindowSettingsOptions, build_window_settings},
     titlebar::{
         RESIZE_CORNER_PX, RESIZE_EDGE_PX, STANDALONE_TITLEBAR_HEIGHT, Titlebar, TitlebarMessages,
@@ -11,6 +10,9 @@ pub use crate::{
         unmaximized_window_frame, window_controls_row,
     },
 };
+
+#[cfg(windows)]
+pub use decorations::{snap_layouts, sync_titlebar_theme};
 
 #[cfg(test)]
 mod tests {
