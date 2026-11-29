@@ -102,7 +102,7 @@ impl AppPaths {
         &self.app_name
     }
 
-    /// Base directory for user configuration (`config.toml`, `themes/`, etc.).
+    /// Base directory for user configuration (`config.toml`, etc.).
     pub fn config_dir(&self) -> &Path {
         &self.config_dir
     }
@@ -130,11 +130,6 @@ impl AppPaths {
     /// Default path to `state.toml` inside [`Self::state_dir`].
     pub fn state_file(&self) -> PathBuf {
         self.state_dir.join("state.toml")
-    }
-
-    /// Default user themes directory (`<config_dir>/themes`).
-    pub fn user_themes_dir(&self) -> PathBuf {
-        self.config_dir.join("themes")
     }
 
     /// Resolves and ensures a subdirectory under a chosen base directory exists.
