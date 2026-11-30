@@ -255,5 +255,14 @@ mod tests {
             20.0,
             theme_cfg.text_muted,
         );
+        let _bar: Element<'_, ()> = iced::widget::progress_bar(0.0..=1.0, 0.5)
+            .style(styles::progress_bar_style(&theme_cfg))
+            .boxed();
+        let _colored_bar: Element<'_, ()> = iced::widget::progress_bar(0.0..=1.0, 0.75)
+            .style(styles::progress_bar_style_with_color(
+                &theme_cfg,
+                theme_cfg.success,
+            ))
+            .boxed();
     }
 }

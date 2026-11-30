@@ -1,5 +1,7 @@
 use iced::overlay::menu;
-use iced::widget::{button, container, pick_list, rule, scrollable, slider, text_input, toggler};
+use iced::widget::{
+    button, container, pick_list, progress_bar, rule, scrollable, slider, text_input, toggler,
+};
 use iced::{Background, Border, Color, Shadow, Theme};
 
 use cadence_theme::ThemeConfig;
@@ -734,6 +736,24 @@ pub fn border_rule(color: Color) -> impl Fn(&Theme) -> rule::Style {
         radius: 0.0.into(),
         fill_mode: rule::FillMode::Full,
         snap: true,
+    }
+}
+
+pub fn progress_bar_style(cfg: &ThemeConfig) -> impl Fn(&Theme) -> progress_bar::Style + '_ {
+    progress_bar_style_with_color(cfg, cfg.slider_active_color())
+}
+
+pub fn progress_bar_style_with_color(
+    cfg: &ThemeConfig,
+    fill_color: Color,
+) -> impl Fn(&Theme) -> progress_bar::Style + '_ {
+    move |_theme| progress_bar::Style {
+        background: Background::Color(cfg.slider_rail_color()),
+        bar: Background::Color(fill_color),
+        border: Border {
+            radius: cfg.border_radius.xs,
+            ..Border::default()
+        },
     }
 }
 
