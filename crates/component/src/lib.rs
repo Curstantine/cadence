@@ -1,12 +1,3 @@
-use std::borrow::Cow;
-
-use cadence_theme::ThemeConfig;
-use iced::{
-    Alignment, Border, Color, ContentFit, Element, Length,
-    border::Radius,
-    widget::{Widget, column, container, image, rule},
-};
-
 pub mod button;
 #[cfg(feature = "catalog")]
 pub mod catalog;
@@ -38,6 +29,16 @@ pub use crate::{
     status_bar::{STATUS_BAR_CONTENT_HEIGHT, STATUS_BAR_HEIGHT, StatusBar, activity_indicator},
     util::{ScrollOffset, cmp_case_insensitive_fast, collapsible_size},
 };
+
+use std::borrow::Cow;
+
+use iced::{
+    Alignment, Border, Color, ContentFit, Element, Length,
+    border::Radius,
+    widget::{Widget, column, container, image, rule},
+};
+
+use cadence_theme::ThemeConfig;
 
 #[cfg(feature = "catalog")]
 pub use crate::catalog::{

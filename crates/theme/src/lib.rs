@@ -1,3 +1,13 @@
+pub mod colors;
+mod config;
+mod radius;
+
+pub use crate::colors::rgb_hex;
+#[cfg(feature = "serde")]
+pub use crate::colors::{hex_color, opt_hex_color};
+pub use crate::config::{DEFAULT_THEME_NAME, LIGHT_THEME_NAME, ThemeConfig};
+pub use crate::radius::BorderRadiusConfig;
+
 use std::collections::HashMap;
 #[cfg(feature = "toml")]
 use std::{fs, path::Path};
@@ -6,16 +16,6 @@ use iced::Theme;
 use tracing::info;
 #[cfg(feature = "toml")]
 use tracing::warn;
-
-pub use crate::colors::rgb_hex;
-#[cfg(feature = "serde")]
-pub use crate::colors::{hex_color, opt_hex_color};
-pub use crate::config::{DEFAULT_THEME_NAME, LIGHT_THEME_NAME, ThemeConfig};
-pub use crate::radius::BorderRadiusConfig;
-
-pub mod colors;
-mod config;
-mod radius;
 
 /// Trait for types that provide access to an active [`ThemeConfig`].
 pub trait ThemeProvider {

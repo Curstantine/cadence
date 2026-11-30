@@ -1,13 +1,14 @@
 use std::borrow::Cow;
 
-use cadence_definitions::{SortDirection, ViewMode};
-use cadence_font::Font;
-use cadence_theme::ThemeConfig;
 use iced::border::Radius;
 use iced::widget::button::{Status as ButtonStatus, Style as ButtonStyle};
 use iced::widget::text::{Ellipsis, Wrapping};
 use iced::widget::{Space, Widget, column, container, image, row};
 use iced::{Alignment, Background, Border, Color, ContentFit, Element, Length, Padding, Shadow};
+
+use cadence_definitions::{SortDirection, ViewMode};
+use cadence_font::Font;
+use cadence_theme::ThemeConfig;
 
 use crate::{button, chip_with_icon, hover_stack, icons, styles, text};
 

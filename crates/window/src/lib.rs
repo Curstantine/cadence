@@ -16,10 +16,12 @@ pub use decorations::{snap_layouts, sync_titlebar_theme};
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use iced::window::Direction;
+
     use cadence_font::Font;
     use cadence_theme::ThemeConfig;
-    use iced::window::Direction;
+
+    use super::*;
 
     #[allow(dead_code)]
     #[derive(Clone)]

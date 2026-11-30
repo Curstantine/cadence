@@ -1,7 +1,8 @@
-use cadence_theme::ThemeConfig;
 use iced::overlay::menu;
 use iced::widget::{button, container, pick_list, rule, scrollable, slider, text_input, toggler};
 use iced::{Background, Border, Color, Shadow, Theme};
+
+use cadence_theme::ThemeConfig;
 
 /// Linearly blends `c1` toward `c2` by `factor` (clamped to `0.0..=1.0`), preserving `c1`'s alpha.
 pub fn blend_color(c1: Color, c2: Color, factor: f32) -> Color {

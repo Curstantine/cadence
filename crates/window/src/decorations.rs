@@ -1,6 +1,7 @@
-use cadence_theme::ThemeConfig;
 use iced::Task;
 use iced::window::Id;
+
+use cadence_theme::ThemeConfig;
 
 #[cfg(windows)]
 /// Asynchronously applies the theme colors to the native titlebar for windows.

@@ -1,12 +1,13 @@
 use std::borrow::Cow;
 use std::ops::Deref;
 
-use cadence_definitions::RepeatMode;
-use cadence_font::Font;
-use cadence_theme::ThemeConfig;
 use iced::widget::text::{Ellipsis, Wrapping};
 use iced::widget::{Space, Widget, column, container, image, mouse_area, row, slider, stack};
 use iced::{Alignment, Element, Length};
+
+use cadence_definitions::RepeatMode;
+use cadence_font::Font;
+use cadence_theme::ThemeConfig;
 
 use crate::{Marquee, button, icons, offset_y, styles, text};
 

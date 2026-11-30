@@ -1,9 +1,10 @@
 use std::borrow::Cow;
 
-use cadence_font::Font;
-use cadence_theme::ThemeConfig;
 use iced::widget::{Space, Widget, column, container, mouse_area, row};
 use iced::{Alignment, Color, Element, Length, Point, Size};
+
+use cadence_font::Font;
+use cadence_theme::ThemeConfig;
 
 use crate::{button, icons, styles, text};
 

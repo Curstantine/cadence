@@ -1,13 +1,14 @@
 use std::borrow::Cow;
 use std::time::Instant;
 
-use cadence_component::{button, icons, styles, text};
-use cadence_font::Font;
-use cadence_theme::ThemeConfig;
 use iced::mouse::Interaction;
 use iced::widget::{Space, Widget, column, container, mouse_area, row};
 use iced::window::{self, Direction, Id};
 use iced::{Alignment, Element, Length, Padding, Task};
+
+use cadence_component::{button, icons, styles, text};
+use cadence_font::Font;
+use cadence_theme::ThemeConfig;
 
 /// Default height of the standalone custom window titlebar in logical pixels.
 pub const STANDALONE_TITLEBAR_HEIGHT: f32 = 30.0;
