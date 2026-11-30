@@ -1,7 +1,7 @@
 use std::borrow::Cow;
 
 use iced::{
-    Alignment, Border, Color, Element, Length, Padding,
+    Alignment, Color, Element, Length, Padding,
     widget::{Space, Widget, column, container, row},
 };
 
@@ -113,15 +113,7 @@ pub fn metric_box<'a, M: 'a>(
         .spacing(2)
         .padding(Padding::from([8, 12])),
     )
-    .style(move |_theme| container::Style {
-        background: Some(iced::Background::Color(theme_cfg.surface)),
-        border: Border {
-            radius: theme_cfg.border_radius.sm,
-            color: theme_cfg.border,
-            width: 1.0,
-        },
-        ..Default::default()
-    })
+    .style(crate::styles::card_container(theme_cfg))
     .width(Length::FillPortion(1))
     .boxed()
 }

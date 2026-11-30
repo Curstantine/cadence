@@ -51,6 +51,20 @@ pub fn status_bar_container(cfg: &ThemeConfig) -> impl Fn(&Theme) -> container::
     }
 }
 
+pub fn card_container(cfg: &ThemeConfig) -> impl Fn(&Theme) -> container::Style + '_ {
+    move |_theme| container::Style {
+        background: Some(Background::Color(cfg.surface)),
+        text_color: Some(cfg.text),
+        border: Border {
+            color: cfg.border,
+            width: 1.0,
+            radius: cfg.border_radius.sm,
+        },
+        shadow: Shadow::default(),
+        snap: true,
+    }
+}
+
 pub fn header_tab_container(
     cfg: &ThemeConfig,
     is_active: bool,
