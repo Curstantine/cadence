@@ -11,6 +11,8 @@ pub mod offset;
 #[cfg(feature = "player")]
 pub mod player;
 pub mod settings;
+#[cfg(feature = "canvas")]
+pub mod sparkline;
 pub mod spinner;
 pub mod status_bar;
 pub mod styles;
@@ -55,6 +57,9 @@ pub use crate::player::{
     DurationStr, PlayerBar, PlayerBarActions, PlayerPlaybackState, PlayerTrackInfo,
     TRACK_ROW_HEIGHT, TrackRow, format_duration,
 };
+
+#[cfg(feature = "canvas")]
+pub use crate::sparkline::Sparkline;
 
 pub use cadence_font::Font;
 

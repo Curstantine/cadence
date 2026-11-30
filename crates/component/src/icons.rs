@@ -96,6 +96,9 @@ pub const REFRESH_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox
 /// Boxicons `check`.
 pub const CHECK_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M9 15.59L4.71 11.3L3.3 12.71l5 5c.2.2.45.29.71.29s.51-.1.71-.29l11-11l-1.41-1.41L9.02 15.59Z"/></svg>"#;
 
+/// Boxicons `check-double`.
+pub const CHECK_DOUBLE_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none" /><path fill="currentColor" d="M13.29 7.29L7 13.58l-2.29-2.29L3.3 12.7l3 3c.2.2.45.29.71.29s.51-.1.71-.29l7-7l-1.41-1.41Zm-.29 6.3l-.79-.79l-1.41 1.41l1.5 1.5c.2.2.45.29.71.29s.51-.1.71-.29l7-7l-1.41-1.41l-6.29 6.29Z" /></svg>"#;
+
 /// Boxicons `palette`.
 pub const PALETTE_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 2.1c-3.16-.43-6.24.6-8.47 2.83S1.67 10.25 2.1 13.4c.53 3.89 3.46 7.21 7.29 8.25c.86.23 1.74.35 2.62.35h.14c1.03-.02 1.97-.55 2.52-1.43c.54-.88.6-1.95.15-2.88l-.2-.42c-.45-.94-.1-1.8.39-2.28s1.34-.84 2.28-.39l.41.2c.93.45 2 .39 2.88-.15a3 3 0 0 0 1.43-2.52c.01-.92-.1-1.85-.35-2.76c-1.04-3.83-4.35-6.75-8.25-7.29Zm6.12 10.86c-.3.18-.65.2-.96.05l-.41-.2a3.96 3.96 0 0 0-4.56.78a3.96 3.96 0 0 0-.78 4.56l.2.42c.15.31.13.66-.05.96c-.19.3-.49.47-.84.48c-.74.02-1.48-.08-2.21-.28c-3.06-.83-5.4-3.48-5.83-6.59c-.34-2.53.48-5 2.27-6.79a7.96 7.96 0 0 1 5.66-2.34c.37 0 .75.03 1.13.08c3.11.42 5.75 2.76 6.59 5.83c.2.73.29 1.47.28 2.21c0 .35-.18.66-.48.84Z"/><path fill="currentColor" d="M7.33 12.76a1 1 0 1 0 0 2a1 1 0 1 0 0-2m.07-3.83a1.12 1.12 0 1 0 0 2.24a1.12 1.12 0 1 0 0-2.24m2.81-2.87a1.25 1.25 0 1 0 0 2.5a1.25 1.25 0 1 0 0-2.5m4.06.11a1.38 1.38 0 1 0 0 2.76a1.38 1.38 0 1 0 0-2.76"/></svg>"#;
 
@@ -128,6 +131,21 @@ pub const BUG_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 
 
 /// Boxicons `extension`.
 pub const EXTENSION_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M19 10V7c0-1.103-.897-2-2-2h-3c0-1.654-1.346-3-3-3S8 3.346 8 5H5c-1.103 0-2 .897-2 2v4h1a2 2 0 0 1 0 4H3v4c0 1.103.897 2 2 2h4v-1a2 2 0 0 1 4 0v1h4c1.103 0 2-.897 2-2v-3c1.654 0 3-1.346 3-3s-1.346-3-3-3zm-2 4v5h-2.127A4.002 4.002 0 0 0 11 16a4.002 4.002 0 0 0-3.873 3H5v-2.127A4.002 4.002 0 0 0 8 13a4.002 4.002 0 0 0-3-3.873V7h5V5a1 1 0 0 1 2 0v2h5v5h2a1 1 0 0 1 0 2h-2z"/></svg>"#;
+
+/// Boxicons `archive`.
+pub const ARCHIVE_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v3c0 .55.45 1 1 1h1v9c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-9h1c.55 0 1-.45 1-1V6c0-1.1-.9-2-2-2M4 6h16v2H4zm14 13H6v-9h12z"/><path fill="currentColor" d="M9 12h6v2H9z"/></svg>"#;
+
+/// Boxicons `clipboard`.
+pub const CLIPBOARD_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v15c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-7 0c.55 0 1 .45 1 1s-.45 1-1 1s-1-.45-1-1s.45-1 1-1m7 17H5V5h2v2h10V5h2z"/></svg>"#;
+
+/// Boxicons `plug`.
+pub const PLUG_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M16 7V3h-2v4h-4V3H8v4H6v5c0 2.97 2.16 5.43 5 5.91V21h2v-3.09c2.84-.48 5-2.94 5-5.91V7zm0 5c0 2.21-1.79 4-4 4s-4-1.79-4-4V9h8z"/></svg>"#;
+
+/// Boxicons `link`.
+pub const LINK_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M17 7h-4v2h4c1.65 0 3 1.35 3 3s-1.35 3-3 3h-4v2h4c2.76 0 5-2.24 5-5s-2.24-5-5-5m-6 8H7c-1.65 0-3-1.35-3-3s1.35-3 3-3h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4z"/><path fill="currentColor" d="M8 11h8v2H8z"/></svg>"#;
+
+/// Boxicons `shield`.
+pub const SHIELD_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91c4.59-1.15 8-5.86 8-10.91V5zm6 9.09c0 4-2.55 7.7-6 8.83c-3.45-1.13-6-4.82-6-8.83V6.31l6-2.12l6 2.12z"/></svg>"#;
 
 /// Window control: minimize.
 pub const WINDOW_MINIMIZE_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="currentColor" d="M3 8h10v1H3z"/></svg>"#;

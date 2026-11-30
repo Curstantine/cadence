@@ -34,6 +34,8 @@ pub struct ThemeConfig {
     #[cfg_attr(feature = "serde", serde(with = "hex_color"))]
     pub success: Color,
     #[cfg_attr(feature = "serde", serde(with = "hex_color"))]
+    pub warning: Color,
+    #[cfg_attr(feature = "serde", serde(with = "hex_color"))]
     pub danger: Color,
     #[cfg(feature = "player")]
     #[cfg_attr(feature = "serde", serde(default, with = "opt_hex_color"))]
@@ -69,6 +71,7 @@ impl ThemeConfig {
             text: rgb_hex(0xf0f0f0),
             text_muted: rgb_hex(0x787878),
             success: rgb_hex(0xffffff),
+            warning: rgb_hex(0x888888),
             danger: rgb_hex(0x888888),
             #[cfg(feature = "player")]
             player_bar_bg: Some(rgb_hex(0x191919)),
@@ -93,6 +96,7 @@ impl ThemeConfig {
             text: rgb_hex(0x1a1a1a),
             text_muted: rgb_hex(0x717171),
             success: rgb_hex(0x161616),
+            warning: rgb_hex(0x767676),
             danger: rgb_hex(0x767676),
             #[cfg(feature = "player")]
             player_bar_bg: Some(rgb_hex(0xffffff)),
@@ -128,7 +132,7 @@ impl ThemeConfig {
             text: self.text,
             primary: self.primary,
             success: self.success,
-            warning: self.accent,
+            warning: self.warning,
             danger: self.danger,
         }
     }
@@ -185,6 +189,7 @@ accent = "#888888"
 text = "#f0f0f0"
 text_muted = "#787878"
 success = "#ffffff"
+warning = "#888888"
 danger = "#888888"
 player_bar_bg = "#191919"
 player_bar_text = "#f0f0f0"
@@ -212,6 +217,7 @@ accent = "#767676"
 text = "#1a1a1a"
 text_muted = "#717171"
 success = "#161616"
+warning = "#767676"
 danger = "#767676"
 player_bar_bg = "#ffffff"
 player_bar_text = "#1a1a1a"
@@ -237,6 +243,7 @@ accent = "#888888"
 text = "#f0f0f0"
 text_muted = "#787878"
 success = "#ffffff"
+warning = "#888888"
 danger = "#888888"
 
 [border_radius]
@@ -265,6 +272,7 @@ accent = "#888888"
 text = "#f0f0f0"
 text_muted = "#787878"
 success = "#ffffff"
+warning = "#888888"
 danger = "#888888"
 
 [radius]
@@ -293,6 +301,7 @@ accent = "#888888"
 text = "#f0f0f0"
 text_muted = "#787878"
 success = "#ffffff"
+warning = "#888888"
 danger = "#888888"
 
 [border_radius]
@@ -318,6 +327,7 @@ accent = "#888888"
 text = "#f0f0f0"
 text_muted = "#787878"
 success = "#ffffff"
+warning = "#888888"
 danger = "#888888"
 border_radius = 0.0
 "##;

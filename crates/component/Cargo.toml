@@ -12,7 +12,8 @@ serde = ["dep:serde", "cadence-font/serde", "cadence-theme/serde", "cadence-defi
 context-menu = []
 catalog = []
 player = ["cadence-theme/player", "cadence-definitions/player"]
-full = ["serde", "context-menu", "catalog", "player"]
+canvas = ["iced/canvas"]
+full = ["serde", "context-menu", "catalog", "player", "canvas"]
 
 [dependencies]
 cadence-font.workspace = true

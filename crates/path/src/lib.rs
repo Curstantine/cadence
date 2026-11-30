@@ -336,6 +336,37 @@ pub fn open_directory(dir: &Path) -> std::io::Result<()> {
     }
 }
 
+/// Opens a file with the platform's default application.
+pub fn open_file(path: &Path) -> std::io::Result<()> {
+    if path.as_os_str().is_empty() {
+        return Ok(());
+    }
+
+    cfg_select! {
+        windows => {
+            use std::os::windows::process::CommandExt;
+            let raw = path.to_string_lossy().replace('/', "\\");
+            let stripped = raw.strip_prefix(r"\\?\").unwrap_or(&raw);
+            std::process::Command::new("cmd")
+                .raw_arg(format!("/c start \"\" \"{stripped}\""))
+                .spawn()?;
+            Ok(())
+        }
+        target_os = "macos" => {
+            std::process::Command::new("open").arg(path).spawn()?;
+            Ok(())
+        }
+        unix => {
+            let owned = path.to_path_buf();
+            std::thread::spawn(move || {
+                let _ = std::process::Command::new("xdg-open").arg(&owned).spawn();
+            });
+            Ok(())
+        }
+        _ => Ok(()),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

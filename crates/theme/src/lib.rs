@@ -215,6 +215,7 @@ accent = "#999999"
 text = "#eeeeee"
 text_muted = "#888888"
 success = "#00cc66"
+warning = "#ffaa00"
 danger = "#ee4444"
 "##,
         )
