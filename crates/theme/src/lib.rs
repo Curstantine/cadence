@@ -1,12 +1,11 @@
-pub mod colors;
 mod config;
 mod radius;
 
-pub use crate::colors::rgb_hex;
-#[cfg(feature = "serde")]
-pub use crate::colors::{hex_color, opt_hex_color};
 pub use crate::config::{DEFAULT_THEME_NAME, LIGHT_THEME_NAME, ThemeConfig};
 pub use crate::radius::BorderRadiusConfig;
+pub use cadence_color::rgb_hex;
+#[cfg(feature = "serde")]
+pub use cadence_color::{hex_color, opt_hex_color};
 
 use std::collections::HashMap;
 #[cfg(feature = "toml")]

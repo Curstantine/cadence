@@ -3,10 +3,10 @@ use iced::{Color, Theme, theme::palette::Seed};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 
-use crate::colors::rgb_hex;
-#[cfg(feature = "serde")]
-use crate::colors::{hex_color, opt_hex_color};
 use crate::radius::BorderRadiusConfig;
+use cadence_color::rgb_hex;
+#[cfg(feature = "serde")]
+use cadence_color::{hex_color, opt_hex_color};
 
 pub const DEFAULT_THEME_NAME: &str = "Dark";
 pub const LIGHT_THEME_NAME: &str = "Light";

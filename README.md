@@ -8,6 +8,7 @@ Add the workspace crates you need in your `Cargo.toml`:
 
 ```toml
 [dependencies]
+cadence-color = { git = "https://github.com/Curstantine/cadence.git" }
 cadence-theme = { git = "https://github.com/Curstantine/cadence.git" }
 cadence-font = { git = "https://github.com/Curstantine/cadence.git" }
 cadence-path = { git = "https://github.com/Curstantine/cadence.git" }

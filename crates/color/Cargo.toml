@@ -1,0 +1,16 @@
+[package]
+name = "cadence-color"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = []
+iced = ["dep:iced"]
+serde = ["iced", "dep:serde"]
+
+[dependencies]
+iced = { workspace = true, features = ["thread-pool"], optional = true }
+serde = { workspace = true, optional = true }

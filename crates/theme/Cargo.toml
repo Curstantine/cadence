@@ -8,11 +8,12 @@ repository.workspace = true
 
 [features]
 default = ["serde", "toml"]
-serde = ["dep:serde"]
+serde = ["dep:serde", "cadence-color/serde"]
 toml = ["serde", "dep:toml", "dep:walkdir"]
 player = []
 
 [dependencies]
+cadence-color = { workspace = true, features = ["iced"] }
 iced = { workspace = true, features = ["advanced", "thread-pool"] }
 serde = { workspace = true, optional = true }
 toml = { workspace = true, optional = true }
