@@ -1,5 +1,6 @@
 pub mod decorations;
 pub mod settings;
+pub mod single_instance;
 pub mod titlebar;
 
 pub use crate::{
