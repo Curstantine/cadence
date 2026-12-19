@@ -27,9 +27,9 @@ cadence-theme = { path = "crates/theme", default-features = false }
 cadence-window = { path = "crates/window" }
 
 directories = "6.0"
-iced = { git = "https://github.com/iced-rs/iced.git", rev = "98bd48fe011efc0ec5819fee0fa7673a7169ff11", default-features = false }
+iced = { git = "https://github.com/iced-rs/iced.git", rev = "1778a675d3183f40c2e7cc2ab3234fe03cdba734", default-features = false }
 serde = { version = "1.0", features = ["derive"] }
 toml = "1.2"
 tracing = "0.1"
-walkdir = "2.5"
-windows-sys = "0.61"
+walkdir = "3.1"
+windows-sys = "0.101"

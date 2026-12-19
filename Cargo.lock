@@ -335,7 +335,7 @@ dependencies = [
  "cadence-theme",
  "iced",
  "tracing",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -522,7 +522,7 @@ checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 [[package]]
 name = "cryoglyph"
 version = "0.1.0"
-source = "git+https://github.com/iced-rs/cryoglyph.git?rev=cf38ed5ea0cfe95270b31ced2910560a7fcc5003#cf38ed5ea0cfe95270b31ced2910560a7fcc5003"
+source = "git+https://github.com/iced-rs/cryoglyph.git?rev=17d6afa0e38909f27e0188c62eb32713209fcb6a#17d6afa0e38909f27e0188c62eb32713209fcb6a"
 dependencies = [
  "cosmic-text",
  "etagere",
@@ -1020,7 +1020,7 @@ checksum = "e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284"
 [[package]]
 name = "iced"
 version = "0.15.0-dev"
-source = "git+https://github.com/iced-rs/iced.git?rev=98bd48fe011efc0ec5819fee0fa7673a7169ff11#98bd48fe011efc0ec5819fee0fa7673a7169ff11"
+source = "git+https://github.com/iced-rs/iced.git?rev=1778a675d3183f40c2e7cc2ab3234fe03cdba734#1778a675d3183f40c2e7cc2ab3234fe03cdba734"
 dependencies = [
  "iced_core",
  "iced_debug",
@@ -1036,7 +1036,7 @@ dependencies = [
 [[package]]
 name = "iced_core"
 version = "0.15.0-dev"
-source = "git+https://github.com/iced-rs/iced.git?rev=98bd48fe011efc0ec5819fee0fa7673a7169ff11#98bd48fe011efc0ec5819fee0fa7673a7169ff11"
+source = "git+https://github.com/iced-rs/iced.git?rev=1778a675d3183f40c2e7cc2ab3234fe03cdba734#1778a675d3183f40c2e7cc2ab3234fe03cdba734"
 dependencies = [
  "bitflags",
  "bytes",
@@ -1055,7 +1055,7 @@ dependencies = [
 [[package]]
 name = "iced_debug"
 version = "0.15.0-dev"
-source = "git+https://github.com/iced-rs/iced.git?rev=98bd48fe011efc0ec5819fee0fa7673a7169ff11#98bd48fe011efc0ec5819fee0fa7673a7169ff11"
+source = "git+https://github.com/iced-rs/iced.git?rev=1778a675d3183f40c2e7cc2ab3234fe03cdba734#1778a675d3183f40c2e7cc2ab3234fe03cdba734"
 dependencies = [
  "iced_core",
  "iced_futures",
@@ -1065,7 +1065,7 @@ dependencies = [
 [[package]]
 name = "iced_futures"
 version = "0.15.0-dev"
-source = "git+https://github.com/iced-rs/iced.git?rev=98bd48fe011efc0ec5819fee0fa7673a7169ff11#98bd48fe011efc0ec5819fee0fa7673a7169ff11"
+source = "git+https://github.com/iced-rs/iced.git?rev=1778a675d3183f40c2e7cc2ab3234fe03cdba734#1778a675d3183f40c2e7cc2ab3234fe03cdba734"
 dependencies = [
  "futures",
  "iced_core",
@@ -1078,7 +1078,7 @@ dependencies = [
 [[package]]
 name = "iced_graphics"
 version = "0.15.0-dev"
-source = "git+https://github.com/iced-rs/iced.git?rev=98bd48fe011efc0ec5819fee0fa7673a7169ff11#98bd48fe011efc0ec5819fee0fa7673a7169ff11"
+source = "git+https://github.com/iced-rs/iced.git?rev=1778a675d3183f40c2e7cc2ab3234fe03cdba734#1778a675d3183f40c2e7cc2ab3234fe03cdba734"
 dependencies = [
  "bitflags",
  "bytemuck",
@@ -1098,7 +1098,7 @@ dependencies = [
 [[package]]
 name = "iced_program"
 version = "0.15.0-dev"
-source = "git+https://github.com/iced-rs/iced.git?rev=98bd48fe011efc0ec5819fee0fa7673a7169ff11#98bd48fe011efc0ec5819fee0fa7673a7169ff11"
+source = "git+https://github.com/iced-rs/iced.git?rev=1778a675d3183f40c2e7cc2ab3234fe03cdba734#1778a675d3183f40c2e7cc2ab3234fe03cdba734"
 dependencies = [
  "iced_graphics",
  "iced_runtime",
@@ -1107,7 +1107,7 @@ dependencies = [
 [[package]]
 name = "iced_renderer"
 version = "0.15.0-dev"
-source = "git+https://github.com/iced-rs/iced.git?rev=98bd48fe011efc0ec5819fee0fa7673a7169ff11#98bd48fe011efc0ec5819fee0fa7673a7169ff11"
+source = "git+https://github.com/iced-rs/iced.git?rev=1778a675d3183f40c2e7cc2ab3234fe03cdba734#1778a675d3183f40c2e7cc2ab3234fe03cdba734"
 dependencies = [
  "iced_graphics",
  "iced_vello_cpu",
@@ -1119,7 +1119,7 @@ dependencies = [
 [[package]]
 name = "iced_runtime"
 version = "0.15.0-dev"
-source = "git+https://github.com/iced-rs/iced.git?rev=98bd48fe011efc0ec5819fee0fa7673a7169ff11#98bd48fe011efc0ec5819fee0fa7673a7169ff11"
+source = "git+https://github.com/iced-rs/iced.git?rev=1778a675d3183f40c2e7cc2ab3234fe03cdba734#1778a675d3183f40c2e7cc2ab3234fe03cdba734"
 dependencies = [
  "bytes",
  "iced_core",
@@ -1130,7 +1130,7 @@ dependencies = [
 [[package]]
 name = "iced_vello_cpu"
 version = "0.15.0-dev"
-source = "git+https://github.com/iced-rs/iced.git?rev=98bd48fe011efc0ec5819fee0fa7673a7169ff11#98bd48fe011efc0ec5819fee0fa7673a7169ff11"
+source = "git+https://github.com/iced-rs/iced.git?rev=1778a675d3183f40c2e7cc2ab3234fe03cdba734#1778a675d3183f40c2e7cc2ab3234fe03cdba734"
 dependencies = [
  "bytemuck",
  "iced_debug",
@@ -1145,7 +1145,7 @@ dependencies = [
 [[package]]
 name = "iced_wgpu"
 version = "0.15.0-dev"
-source = "git+https://github.com/iced-rs/iced.git?rev=98bd48fe011efc0ec5819fee0fa7673a7169ff11#98bd48fe011efc0ec5819fee0fa7673a7169ff11"
+source = "git+https://github.com/iced-rs/iced.git?rev=1778a675d3183f40c2e7cc2ab3234fe03cdba734#1778a675d3183f40c2e7cc2ab3234fe03cdba734"
 dependencies = [
  "bitflags",
  "bytemuck",
@@ -1165,7 +1165,7 @@ dependencies = [
 [[package]]
 name = "iced_widget"
 version = "0.15.0-dev"
-source = "git+https://github.com/iced-rs/iced.git?rev=98bd48fe011efc0ec5819fee0fa7673a7169ff11#98bd48fe011efc0ec5819fee0fa7673a7169ff11"
+source = "git+https://github.com/iced-rs/iced.git?rev=1778a675d3183f40c2e7cc2ab3234fe03cdba734#1778a675d3183f40c2e7cc2ab3234fe03cdba734"
 dependencies = [
  "iced_renderer",
  "iced_runtime",
@@ -1179,7 +1179,7 @@ dependencies = [
 [[package]]
 name = "iced_winit"
 version = "0.15.0-dev"
-source = "git+https://github.com/iced-rs/iced.git?rev=98bd48fe011efc0ec5819fee0fa7673a7169ff11#98bd48fe011efc0ec5819fee0fa7673a7169ff11"
+source = "git+https://github.com/iced-rs/iced.git?rev=1778a675d3183f40c2e7cc2ab3234fe03cdba734#1778a675d3183f40c2e7cc2ab3234fe03cdba734"
 dependencies = [
  "arboard",
  "iced_debug",
@@ -3065,12 +3065,14 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "walkdir"
-version = "2.5.1"
+version = "3.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b42e295b7452c4604982280d8586001fcad9b8b201cac67bca9771e7a7475403"
+checksum = "d99cfc326f8bdfc7d9b8db9c2f02873a493eb56853f75a568893b4a9eaa843c2"
 dependencies = [
+ "cc",
+ "libc",
  "same-file",
- "winapi-util",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
