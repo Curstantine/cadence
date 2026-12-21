@@ -237,10 +237,15 @@ impl<'a, M: Clone + 'static> CatalogRow<'a, M> {
         let row_content = row_content
             .align_y(Alignment::Center)
             .height(Length::Fill)
-            .padding([0, 8]);
+            .padding(Padding {
+                left: 16.0,
+                right: 8.0,
+                ..Default::default()
+            });
 
         let select_btn = button(row_content)
             .style(styles::list_row(theme_cfg))
+            .padding(0)
             .width(Length::Fill)
             .height(Length::Fill)
             .on_press(on_select);
