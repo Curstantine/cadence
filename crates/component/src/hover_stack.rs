@@ -15,6 +15,7 @@ pub struct HoverStack<'a, Message, Theme = iced::Theme, Renderer = iced::Rendere
     children: [Element<'a, Message, Theme, Renderer>; 2],
     width: Length,
     height: Length,
+    reveal_on_hover: bool,
 }
 
 impl<'a, Message, Theme, Renderer> HoverStack<'a, Message, Theme, Renderer>
@@ -34,7 +35,14 @@ where
             children: [underlay, overlay],
             width: size.width,
             height: size.height,
+            reveal_on_hover: false,
         }
+    }
+
+    /// When enabled, the overlay is only drawn while the cursor is over the stack bounds.
+    pub fn reveal_on_hover(mut self, reveal: bool) -> Self {
+        self.reveal_on_hover = reveal;
+        self
     }
 }
 
@@ -200,17 +208,19 @@ where
                 &viewport,
             );
 
-            renderer.with_layer(viewport, |renderer| {
-                self.children[1].draw(
-                    overlay_tree,
-                    renderer,
-                    theme,
-                    style,
-                    overlay_layout,
-                    cursor,
-                    &viewport,
-                );
-            });
+            if !self.reveal_on_hover || cursor.is_over(layout.bounds()) {
+                renderer.with_layer(viewport, |renderer| {
+                    self.children[1].draw(
+                        overlay_tree,
+                        renderer,
+                        theme,
+                        style,
+                        overlay_layout,
+                        cursor,
+                        &viewport,
+                    );
+                });
+            }
         }
     }
 

@@ -150,7 +150,7 @@ pub fn sort_chip_list<'a, T: Copy + PartialEq, M: Clone + 'static>(
 }
 
 /// A single catalog list row with leading artwork, title/subtitle, optional details,
-/// and play/shuffle quick actions.
+/// and a hover-revealed play button centered over the cover artwork.
 pub struct CatalogRow<'a, M> {
     pub theme: &'a ThemeConfig,
     pub font: Font,
@@ -161,7 +161,6 @@ pub struct CatalogRow<'a, M> {
     pub details: Option<(Cow<'a, str>, Cow<'a, str>)>,
     pub on_select: M,
     pub on_play: M,
-    pub on_shuffle: M,
     pub on_right_press: Option<M>,
     pub width: Length,
     pub height: Length,
@@ -179,11 +178,42 @@ impl<'a, M: Clone + 'static> CatalogRow<'a, M> {
             details,
             on_select,
             on_play,
-            on_shuffle,
             on_right_press,
             width,
             height,
         } = self;
+
+        let play_overlay = button(
+            container(icons::icon(icons::PLAY_SVG, 16.0, Color::WHITE))
+                .width(Length::Fill)
+                .height(Length::Fill)
+                .center_x(Length::Fill)
+                .center_y(Length::Fill),
+        )
+        .width(CATALOG_LIST_ART_SIZE)
+        .height(CATALOG_LIST_ART_SIZE)
+        .padding(0)
+        .interaction(iced::mouse::Interaction::Pointer)
+        .style(move |_theme, status| {
+            let bg = match status {
+                ButtonStatus::Pressed => Color::from_rgba(0.0, 0.0, 0.0, 0.65),
+                ButtonStatus::Hovered => Color::from_rgba(0.0, 0.0, 0.0, 0.5),
+                _ => Color::TRANSPARENT,
+            };
+            ButtonStyle {
+                background: Some(Background::Color(bg)),
+                border: Border {
+                    radius: theme_cfg.border_radius.sm,
+                    ..Default::default()
+                },
+                shadow: Shadow::default(),
+                snap: false,
+                text_color: Color::WHITE,
+            }
+        })
+        .on_press(on_play);
+
+        let cover_with_play = hover_stack(leading, play_overlay).reveal_on_hover(true);
 
         let mut subtitle = row![
             text(font, subtitle_left)
@@ -217,7 +247,7 @@ impl<'a, M: Clone + 'static> CatalogRow<'a, M> {
         .spacing(2)
         .width(Length::Fill);
 
-        let mut row_content = row![leading, Space::new().width(12), title_block].spacing(4);
+        let mut row_content = row![cover_with_play, Space::new().width(12), title_block].spacing(4);
 
         if let Some((top, bottom)) = details {
             let details_col = column![
@@ -239,48 +269,23 @@ impl<'a, M: Clone + 'static> CatalogRow<'a, M> {
             .height(Length::Fill)
             .padding(Padding {
                 left: 16.0,
-                right: 8.0,
+                right: 20.0,
                 ..Default::default()
             });
 
         let select_btn = button(row_content)
             .style(styles::list_row(theme_cfg))
             .padding(0)
-            .width(Length::Fill)
-            .height(Length::Fill)
+            .width(width)
+            .height(height)
             .on_press(on_select);
 
-        let select_element: Element<'a, M> = match on_right_press {
+        match on_right_press {
             Some(msg) => iced::widget::mouse_area(select_btn)
                 .on_right_press(msg)
                 .boxed(),
             None => select_btn.boxed(),
-        };
-
-        let play_btn = button(icons::icon(icons::PLAY_SVG, 14.0, theme_cfg.text_muted))
-            .style(styles::icon_control_button(theme_cfg))
-            .padding(4)
-            .on_press(on_play);
-
-        let shuffle_btn = button(icons::icon(icons::SHUFFLE_SVG, 14.0, theme_cfg.text_muted))
-            .style(styles::icon_control_button(theme_cfg))
-            .padding(4)
-            .on_press(on_shuffle);
-
-        let actions = row![play_btn, shuffle_btn]
-            .spacing(4)
-            .align_y(Alignment::Center);
-
-        row![select_element, actions]
-            .spacing(4)
-            .align_y(Alignment::Center)
-            .width(width)
-            .height(height)
-            .padding(Padding {
-                right: 20.0,
-                ..Default::default()
-            })
-            .boxed()
+        }
     }
 }
 
@@ -562,7 +567,6 @@ mod tests {
             details: Some(("12 tracks".into(), "45:00".into())),
             on_select: Msg::Noop,
             on_play: Msg::Noop,
-            on_shuffle: Msg::Noop,
             on_right_press: None,
             width: Length::Fill,
             height: Length::Fixed(CATALOG_LIST_ROW_HEIGHT),
