@@ -70,10 +70,28 @@ pub fn effective_fg_luminance(fg: Color, bg_lum: f32) -> f32 {
     effective_fg_luminance_rgba([fg.r, fg.g, fg.b, fg.a], bg_lum)
 }
 
+/// Linearly interpolates two RGBA colors by `t` (clamped to `0.0..=1.0`).
+pub fn lerp_rgba(from: [f32; 4], to: [f32; 4], t: f32) -> [f32; 4] {
+    let t = t.clamp(0.0, 1.0);
+    [
+        from[0] + (to[0] - from[0]) * t,
+        from[1] + (to[1] - from[1]) * t,
+        from[2] + (to[2] - from[2]) * t,
+        from[3] + (to[3] - from[3]) * t,
+    ]
+}
+
 /// Computes the WCAG contrast ratio of a (possibly semi-transparent) foreground [`Color`] over `bg_lum`.
 #[cfg(feature = "iced")]
 pub fn effective_contrast(fg: Color, bg_lum: f32) -> f32 {
     effective_contrast_rgba([fg.r, fg.g, fg.b, fg.a], bg_lum)
+}
+
+/// Linearly interpolates two [`Color`] values by `t` (clamped to `0.0..=1.0`).
+#[cfg(feature = "iced")]
+pub fn lerp_color(from: Color, to: Color, t: f32) -> Color {
+    let [r, g, b, a] = lerp_rgba([from.r, from.g, from.b, from.a], [to.r, to.g, to.b, to.a], t);
+    Color { r, g, b, a }
 }
 
 #[cfg(feature = "serde")]
@@ -179,5 +197,23 @@ mod tests {
         let white = rgb_hex(0xffffff);
         assert_eq!(white, Color::WHITE);
         assert!((effective_contrast(white, 0.0) - 21.0).abs() < 1e-4);
+
+        let mid = lerp_color(
+            Color::from_rgba(0.0, 0.0, 0.0, 1.0),
+            Color::from_rgba(1.0, 1.0, 1.0, 0.0),
+            0.5,
+        );
+        assert!((mid.r - 0.5).abs() < 1e-6);
+        assert!((mid.g - 0.5).abs() < 1e-6);
+        assert!((mid.b - 0.5).abs() < 1e-6);
+        assert!((mid.a - 0.5).abs() < 1e-6);
+    }
+
+    #[test]
+    fn test_lerp_rgba_clamps() {
+        let a = [0.0, 0.2, 0.4, 1.0];
+        let b = [1.0, 0.8, 0.6, 0.0];
+        assert_eq!(lerp_rgba(a, b, -1.0), a);
+        assert_eq!(lerp_rgba(a, b, 2.0), b);
     }
 }

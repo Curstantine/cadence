@@ -18,6 +18,7 @@ pub mod sparkline;
 pub mod spinner;
 pub mod status_bar;
 pub mod styles;
+pub mod transition;
 pub mod util;
 
 pub use crate::{
@@ -31,6 +32,7 @@ pub use crate::{
     },
     spinner::Spinner,
     status_bar::{STATUS_BAR_CONTENT_HEIGHT, STATUS_BAR_HEIGHT, StatusBar, activity_indicator},
+    transition::{FadeTransition, ease_out_cubic},
     util::{ScrollOffset, cmp_case_insensitive_fast, collapsible_size},
 };
 
