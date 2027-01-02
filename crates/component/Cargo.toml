@@ -13,7 +13,8 @@ context-menu = []
 catalog = []
 player = ["cadence-theme/player", "cadence-definitions/player"]
 canvas = ["iced/canvas"]
-full = ["serde", "context-menu", "catalog", "player", "canvas"]
+shader = ["iced/wgpu"]
+full = ["serde", "context-menu", "catalog", "player", "canvas", "shader"]
 
 [dependencies]
 cadence-font.workspace = true

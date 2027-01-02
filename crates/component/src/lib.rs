@@ -3,6 +3,8 @@ pub mod button;
 pub mod catalog;
 #[cfg(feature = "context-menu")]
 pub mod context_menu;
+#[cfg(feature = "shader")]
+pub mod fade;
 pub mod hover_stack;
 pub mod icons;
 pub mod marquee;
@@ -60,6 +62,12 @@ pub use crate::player::{
 
 #[cfg(feature = "canvas")]
 pub use crate::sparkline::Sparkline;
+
+#[cfg(feature = "shader")]
+pub use crate::fade::{
+    SCROLL_BOTTOM_FADE_HEIGHT, SCROLLBAR_WIDTH, dithered_fade, scroll_edge_fade,
+    with_floating_header_fade,
+};
 
 pub use cadence_font::Font;
 
